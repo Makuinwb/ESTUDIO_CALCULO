@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cálculo Maestro — Tu Guía Completa al 100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --ink: #0f0e0c;
+  --cream: #faf7f2;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --red: #c0392b;
+  --green: #1a6b3c;
+  --blue: #1a3a6b;
+  --orange: #d4730a;
+  --purple: #5c2d91;
+  --card-bg: #ffffff;
+  --border: #e8e0d0;
+  --shadow: 0 4px 24px rgba(15,14,12,0.10);
+  --shadow-lg: 0 12px 48px rgba(15,14,12,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.08) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.08) 60px);
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.4em 1.2em;
+  margin-bottom: 2.5rem;
+  animation: fadeDown 0.6s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.05;
+  animation: fadeDown 0.7s 0.1s ease both;
+  max-width: 900px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero-sub {
+  font-size: 1.2rem;
+  color: rgba(250,247,242,0.65);
+  margin-top: 1.5rem;
+  max-width: 520px;
+  animation: fadeDown 0.7s 0.2s ease both;
+  font-style: italic;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  animation: fadeDown 0.7s 0.3s ease both;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.hero-stat .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(250,247,242,0.5);
+  text-transform: uppercase;
+  margin-top: 0.3em;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(250,247,242,0.35);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  color: var(--gold);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  padding: 1rem 1.5rem 1rem 0;
+  border-right: 1px solid rgba(201,168,76,0.2);
+  margin-right: 1rem;
+}
+
+.nav a {
+  color: rgba(250,247,242,0.6);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.1rem 0.9rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: 4rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.section-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+  opacity: 0.4;
+  min-width: 80px;
+}
+
+.section-title-block h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.section-title-block .subtitle {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 0.5rem;
+  font-family: 'Crimson Pro', serif;
+}
+
+/* ═══════════════════════════════════════════
+   PRIORITY BADGES
+═══════════════════════════════════════════ */
+.badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25em 0.7em;
+  border-radius: 2px;
+  font-weight: 700;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+.badge-red { background: #fde8e6; color: var(--red); border: 1px solid #f5a9a3; }
+.badge-orange { background: #fef0e0; color: var(--orange); border: 1px solid #f9c97a; }
+.badge-yellow { background: #fef9e0; color: #9a7d0a; border: 1px solid #f0d060; }
+.badge-green { background: #e8f5ee; color: var(--green); border: 1px solid #a8d5b8; }
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+
+.card.red::before { background: var(--red); }
+.card.green::before { background: var(--green); }
+.card.blue::before { background: var(--blue); }
+.card.orange::before { background: var(--orange); }
+.card.purple::before { background: var(--purple); }
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--ink);
+}
+
+.card p { margin-bottom: 0.9rem; color: #2a2a2a; }
+
+/* ═══════════════════════════════════════════
+   MATH BLOCKS
+═══════════════════════════════════════════ */
+.math-block {
+  background: #f5f3ef;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  padding: 1.5rem 2rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  font-size: 1.05rem;
+}
+
+.math-block.derivacion { border-left-color: var(--red); }
+.math-block.integracion { border-left-color: var(--blue); }
+.math-block.area { border-left-color: var(--green); }
+.math-block.key { border-left-color: var(--gold); background: #fef9ed; }
+
+.math-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.math-block.derivacion .math-label { color: var(--red); }
+.math-block.integracion .math-label { color: var(--blue); }
+.math-block.area .math-label { color: var(--green); }
+
+/* ═══════════════════════════════════════════
+   STEPS (pedagogical)
+═══════════════════════════════════════════ */
+.steps { counter-reset: step; }
+.step {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+  align-items: flex-start;
+}
+.step-num {
+  counter-increment: step;
+  min-width: 40px;
+  height: 40px;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.step-num::before { content: counter(step); }
+.step-content { flex: 1; }
+.step-content strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════
+   TABLES
+═══════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-family: 'Crimson Pro', serif;
+}
+th {
+  background: var(--ink);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f8f6f1; }
+tr:hover td { background: #fef9ed; }
+
+/* Tabular integration table */
+.tabular-table th:first-child { background: #8b1a1a; }
+.tabular-table th:last-child { background: #1a3a6b; }
+.tabular-table td { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+.tabular-table td:first-child { color: var(--red); }
+.tabular-table td:last-child { color: var(--blue); }
+
+/* ═══════════════════════════════════════════
+   CALLOUTS
+═══════════════════════════════════════════ */
+.callout {
+  border-radius: 4px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.callout-icon { font-size: 1.3rem; line-height: 1.5; flex-shrink: 0; }
+.callout-body { flex: 1; }
+.callout-body strong { font-family: 'Playfair Display', serif; display: block; margin-bottom: 0.2rem; }
+
+.callout.tip { background: #edf7f0; border: 1px solid #a8d5b8; }
+.callout.warning { background: #fef3e2; border: 1px solid #f5c97a; }
+.callout.danger { background: #fde8e6; border: 1px solid #f5a9a3; }
+.callout.info { background: #e8eef7; border: 1px solid #a8bfd5; }
+
+/* ═══════════════════════════════════════════
+   EXERCISES LIST
+═══════════════════════════════════════════ */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ex-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem 1.4rem;
+  font-size: 0.92rem;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.ex-item::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 0.7rem;
+  top: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   PRIORITY TABLE (resumen)
+═══════════════════════════════════════════ */
+.priority-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+.priority-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 120px;
+  gap: 1rem;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  font-size: 0.92rem;
+}
+.priority-row:first-child {
+  background: var(--ink);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.stars { color: var(--gold); letter-spacing: -0.1em; }
+
+/* ═══════════════════════════════════════════
+   WEEK PLAN
+═══════════════════════════════════════════ */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.week-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.week-head {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1rem 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+.week-head span {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.week-body { padding: 1.2rem 1.5rem; }
+.week-body ul { list-style: none; }
+.week-body ul li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.week-body ul li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+.week-body ul li:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════
+   FORMULA SHEET
+═══════════════════════════════════════════ */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.formula-card {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 4px;
+  padding: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.formula-card h4 {
+  color: var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+  padding-bottom: 0.5rem;
+}
+.formula-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(250,247,242,0.08);
+  font-size: 0.82rem;
+}
+.formula-item:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════
+   DIVIDERS & EXTRAS
+═══════════════════════════════════════════ */
+.gold-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 1rem 0 2rem;
+}
+
+.big-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 2.5rem 3rem;
+  border-left: 5px solid var(--gold);
+  background: #fef9ed;
+  margin: 3rem 0;
+}
+.big-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   CHECKLIST
+═══════════════════════════════════════════ */
+.checklist { list-style: none; margin: 1rem 0; }
+.checklist li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 18px; height: 18px;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════
+   ACCORDION (topics)
+═══════════════════════════════════════════ */
+.accordion { margin: 1.5rem 0; }
+.acc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 1.2rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  transition: background 0.2s;
+  user-select: none;
+}
+.acc-header:hover { background: #fef9ed; }
+.acc-header h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+.acc-arrow { color: var(--gold); font-size: 1.2rem; transition: transform 0.3s; }
+.acc-body {
+  display: none;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  padding: 2rem;
+  background: #fdfbf8;
+  margin-bottom: 8px;
+}
+.acc-body.open { display: block; }
+.acc-arrow.open { transform: rotate(180deg); }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.footer {
+  background: var(--ink);
+  color: rgba(250,247,242,0.4);
+  text-align: center;
+  padding: 3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer strong { color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .section-header { flex-direction: column; gap: 0.5rem; }
+  .section-num { font-size: 3rem; min-width: auto; }
+  .priority-row { grid-template-columns: 1fr 80px; }
+  .priority-row > :last-child { display: none; }
+  .card { padding: 1.5rem; }
+  .big-quote { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-badge">Matemáticas · Cálculo Diferencial e Integral</div>
+  <h1>Cálculo<br><span>Maestro</span></h1>
+  <p class="hero-sub">Tu guía completa y pedagógica para dominar el cálculo y sacar 100 en el examen</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">91</span><span class="lbl">Ejercicios del examen</span></div>
+    <div class="hero-stat"><span class="num">4</span><span class="lbl">Semanas de plan</span></div>
+    <div class="hero-stat"><span class="num">7</span><span class="lbl">Temas críticos</span></div>
+    <div class="hero-stat"><span class="num">100</span><span class="lbl">Tu meta final</span></div>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; Comienza a estudiar</div>
+</header>
+
+<!-- ════════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo">CM</div>
+  <a href="#analisis">Análisis de Función</a>
+  <a href="#optimizacion">Optimización</a>
+  <a href="#nesima">N-ésima Derivada</a>
+  <a href="#inversa">Fn. Inversa</a>
+  <a href="#lineal">Linealización</a>
+  <a href="#partes">Por Partes</a>
+  <a href="#tfc">TFC</a>
+  <a href="#area">Área</a>
+  <a href="#longitud">Longitud Arco</a>
+  <a href="#impropias">Impropias</a>
+  <a href="#resumen">Resumen</a>
+  <a href="#plan">Plan 4 Semanas</a>
+  <a href="#formulas">Fórmulas</a>
+</nav>
+
+<!-- ════════════════════════════════════════
+     INTRO PEDAGÓGICA
+════════════════════════════════════════ -->
+<div class="container">
+<div class="big-quote reveal">
+  "El cálculo no es un conjunto de trucos — es una forma de ver el mundo. Cuando dominas sus herramientas, puedes describir la velocidad, el cambio, el área bajo cualquier curva y la forma de cualquier función. Esta guía te enseña exactamente lo que entra en tu examen, paso a paso, con cada ecuación explicada."
+  <cite>— Tu hoja de ruta al 100</cite>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 1: ANÁLISIS COMPLETO DE FUNCIÓN
+════════════════════════════════════════ -->
+<section class="section" id="analisis">
+<div class="container">
+
+<div class="section-header reveal">
+  <div class="section-num">01</div>
+  <div class="section-title-block">
+    <h2>Análisis Completo<br>de una Función <span class="badge badge-red">Crítico ⭐⭐⭐⭐⭐</span></h2>
+    <div class="gold-divider"></div>
+    <p class="subtitle">El tema que más entra. Debes hacerlo en piloto automático.</p>
+  </div>
+</div>
+
+<div class="card reveal">
+  <h3>¿Qué es analizar una función completamente?</h3>
+  <p>Analizar una función significa <strong>contarle la historia completa</strong> de su comportamiento: ¿dónde crece? ¿dónde decrece? ¿tiene montañas (máximos) o valles (mínimos)? ¿dónde cambia de curvatura? ¿hacia dónde va al infinito? Y luego dibujarlo.</p>
+  <p>Piénsalo así: si la función fuera un camino, el análisis te dice cuándo subes, cuándo bajas, cuándo la carretera se curva hacia arriba (convexa) o hacia abajo (cóncava), y dónde están los picos y los valles.</p>
+</div>
+
+<div class="card blue reveal">
+  <h3>🗺️ El Método Completo — 8 Pasos en Orden</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Dominio</strong>
+        Determina para qué valores de \(x\) existe la función. Para polinomios: todos los reales. Para raíces: \(\geq 0\). Para logaritmos: \(> 0\). Para denominadores: \(\neq 0\).
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Calcular \(f'(x)\) y encontrar puntos críticos</strong>
+        Deriva la función. Los puntos críticos son donde \(f'(x) = 0\) o donde \(f'(x)\) no existe. Estos son <em>candidatos</em> a máximos o mínimos.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Intervalos de crecimiento y decrecimiento</strong>
+        Construye una tabla de signos con \(f'(x)\). Si \(f'(x) > 0\) en un intervalo, la función crece ahí. Si \(f'(x) < 0\), decrece.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Clasificar los extremos con la Segunda Derivada</strong>
+        En cada punto crítico \(c\): si \(f''(c) > 0\) hay un <strong>mínimo local</strong>; si \(f''(c) < 0\) hay un <strong>máximo local</strong>; si \(f''(c) = 0\), no hay información.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Calcular \(f''(x)\) y puntos de inflexión</strong>
+        Los puntos de inflexión son donde \(f''(x) = 0\) <em>y</em> cambia de signo. Ahí la función cambia de concavidad.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Intervalos de concavidad</strong>
+        Si \(f''(x) > 0\): cóncava hacia arriba (como una taza ∪). Si \(f''(x) < 0\): cóncava hacia abajo (como una colina ∩).
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Comportamiento asintótico</strong>
+        Calcula \(\lim_{x \to +\infty} f(x)\) y \(\lim_{x \to -\infty} f(x)\). Esto te dice qué pasa en los extremos del dominio.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Gráfica</strong>
+        Marca todos los puntos encontrados y dibuja con la información de concavidad y crecimiento.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EJEMPLO 1 -->
+<div class="card red reveal">
+  <h3>📌 Ejemplo 1 — \(f(x) = x^3 + 6x^2 + 9x\) (aparece 5 veces en exámenes)</h3>
+
+  <h4>Primera Derivada</h4>
+  <p>Derivamos término a término usando la regla de la potencia \([x^n]' = nx^{n-1}\):</p>
+  <div class="math-block derivacion">
+    <div class="math-label">Primera derivada</div>
+    $$f'(x) = 3x^2 + 12x + 9 = 3(x^2 + 4x + 3) = 3(x+1)(x+3)$$
+  </div>
+  <p>Los puntos críticos se obtienen de \(f'(x) = 0\):</p>
+  <div class="math-block key">
+    $$3(x+1)(x+3) = 0 \implies x = -1 \quad \text{y} \quad x = -3$$
+  </div>
+
+  <h4>Tabla de signos de \(f'(x)\)</h4>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Intervalo</th><th>Factor \((x+3)\)</th><th>Factor \((x+1)\)</th><th>Signo de \(f'(x)\)</th><th>Comportamiento</th></tr>
+    <tr><td>\((-\infty, -3)\)</td><td>Negativo</td><td>Negativo</td><td>Positivo (+)</td><td>📈 Creciente</td></tr>
+    <tr><td>\((-3, -1)\)</td><td>Positivo</td><td>Negativo</td><td>Negativo (−)</td><td>📉 Decreciente</td></tr>
+    <tr><td>\((-1, +\infty)\)</td><td>Positivo</td><td>Positivo</td><td>Positivo (+)</td><td>📈 Creciente</td></tr>
+  </table>
+  </div>
+
+  <h4>Conclusión sobre extremos</h4>
+  <p>En \(x = -3\): la función pasó de crecer a decrecer → <strong>Máximo local</strong>. Calculamos: \(f(-3) = (-3)^3 + 6(9) + 9(-3) = -27 + 54 - 27 = 0\)</p>
+  <div class="math-block key">$$\text{Máximo local en } (-3,\ 0)$$</div>
+  <p>En \(x = -1\): la función pasó de decrecer a crecer → <strong>Mínimo local</strong>. Calculamos: \(f(-1) = -1 + 6 - 9 = -4\)</p>
+  <div class="math-block key">$$\text{Mínimo local en } (-1,\ -4)$$</div>
+
+  <h4>Segunda Derivada — Concavidad</h4>
+  <div class="math-block derivacion">
+    <div class="math-label">Segunda derivada</div>
+    $$f''(x) = 6x + 12 = 6(x + 2)$$
+  </div>
+  <p>Punto de inflexión: \(f''(x) = 0 \implies x = -2\). Verificamos que cambia de signo: a la izquierda de \(-2\) es negativo, a la derecha positivo ✓</p>
+  <div class="math-block key">
+    $$\text{Inflexión en } (-2,\ f(-2)) = (-2,\ -2)$$
+    $$\text{Cóncava abajo en } (-\infty, -2) \qquad \text{Cóncava arriba en } (-2, +\infty)$$
+  </div>
+
+  <h4>Asíntotas</h4>
+  <p>Como \(f\) es un polinomio cúbico (coeficiente líder positivo):</p>
+  <div class="math-block">
+    $$\lim_{x \to +\infty} f(x) = +\infty \qquad \lim_{x \to -\infty} f(x) = -\infty$$
+  </div>
+  <p>No hay asíntotas horizontales ni verticales.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 2: OPTIMIZACIÓN
+════════════════════════════════════════ -->
+<section class="section" id="optimizacion">
+<div class="container">
+
+<div class="section-header reveal">
+  <div class="section-num">02</div>
+  <div class="section-title-block">
+    <h2>Optimización <span class="badge badge-red">Crítico ⭐⭐⭐⭐⭐</span></h2>
+    <div class="gold-divider"></div>
+    <p class="subtitle">Maximizar o minimizar cantidades con restricciones. El arte de encontrar el "mejor" valor.</p>
+  </div>
+</div>
+
+<div class="card reveal">
+  <h3>¿Qué es un problema de optimización?</h3>
+  <p>En el mundo real necesitamos constantemente encontrar el <em>mejor</em> valor de algo: mínimo costo, máxima área, mínimo tiempo. La derivada es la herramienta perfecta porque en el máximo o mínimo de una función, la pendiente (la derivada) es cero.</p>
+  <p>La idea es: <strong>si algo es máximo o mínimo, en ese punto la función "deja de crecer" — su derivada vale cero</strong>.</p>
+</div>
+
+<div class="card blue reveal">
+  <h3>📋 El Método General de Optimización</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Dibuja y entiende el problema</strong>
+        Nunca saltes al álgebra sin entender la geometría. Dibuja la situación con todas las medidas.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Identifica la función objetivo</strong>
+        ¿Qué quieres maximizar o minimizar? Area, volumen, superficie, tiempo, costo, etc.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Identifica la restricción</strong>
+        ¿Qué condición fija te dan? Volumen fijo, área fija, suma fija, etc.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Sustituye la restricción en la función objetivo</strong>
+        Usa la restricción para eliminar una variable. La función objetivo debe quedar en <strong>una sola variable</strong>.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Deriva e iguala a cero</strong>
+        Calcula \(f'(x) = 0\) y resuelve para encontrar el candidato óptimo.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Verifica que es máximo/mínimo</strong>
+        Usa la segunda derivada: si \(f''(c) > 0\) → mínimo; si \(f''(c) < 0\) → máximo.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <strong>Responde con unidades</strong>
+        Calcula los valores finales y redacta la respuesta con unidades correctas.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPO 1: CAJA -->
+<div class="card red reveal">
+  <h3>📦 Tipo 1 — Caja Abierta con Base Cuadrada</h3>
+  <p><strong>Enunciado:</strong> Una caja con base cuadrada y sin tapa superior tiene volumen \(32\) cm³. Minimizar el material (superficie total).</p>
+
+  <h4>Paso 1: Modelo matemático</h4>
+  <p>Sea \(x\) = lado de la base (cm) y \(h\) = altura (cm).</p>
+  <div class="math-block">
+    <div class="math-label">Variables</div>
+    $$\text{Base cuadrada: } x \times x \qquad \text{4 caras laterales: } x \times h$$
+  </div>
+
+  <h4>Paso 2: Función objetivo</h4>
+  <div class="math-block area">
+    <div class="math-label">Superficie a minimizar</div>
+    $$S = x^2 + 4xh \quad \leftarrow \text{(base + 4 caras, sin tapa)}$$
+  </div>
+
+  <h4>Paso 3: Restricción (volumen fijo)</h4>
+  <div class="math-block key">
+    $$V = x^2 h = 32 \implies h = \frac{32}{x^2}$$
+  </div>
+
+  <h4>Paso 4: Sustituir y reducir a una variable</h4>
+  <div class="math-block">
+    $$S(x) = x^2 + 4x \cdot \frac{32}{x^2} = x^2 + \frac{128}{x}$$
+  </div>
+
+  <h4>Paso 5: Derivar e igualar a cero</h4>
+  <div class="math-block derivacion">
+    <div class="math-label">Derivar</div>
+    $$S'(x) = 2x - \frac{128}{x^2} = 0$$
+    $$2x = \frac{128}{x^2} \implies 2x^3 = 128 \implies x^3 = 64 \implies \boxed{x = 4 \text{ cm}}$$
+  </div>
+
+  <h4>Paso 6: Encontrar la altura</h4>
+  <div class="math-block key">
+    $$h = \frac{32}{x^2} = \frac{32}{16} = 2 \text{ cm}$$
+  </div>
+
+  <h4>Paso 7: Verificar mínimo</h4>
+  <div class="math-block">
+    $$S''(x) = 2 + \frac{256}{x^3} \quad \Rightarrow \quad S''(4) = 2 + \frac{256}{64} = 2 + 4 = 6 > 0 \checkmark \text{ (mínimo)}$$
+  </div>
+  <div class="callout tip">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body"><strong>Respuesta:</strong> La caja debe tener base de \(4 \times 4\) cm y altura de \(2\) cm para minimizar el material.</div>
+  </div>
+</div>
+
+<!-- TIPO 2: LATA -->
+<div class="card orange reveal">
+  <h3>🥫 Tipo 2 — Lata Cilíndrica</h3>
+  <p><strong>Enunciado:</strong> Una lata cilíndrica con tapa tiene volumen de \(900\) cm³. Minimizar la superficie total.</p>
+
+  <h4>Modelo y Función Objetivo</h4>
+  <div class="math-block">
+    $$\text{Superficie} = 2\text{ bases circulares} + \text{lateral} = 2\pi r^2 + 2\pi r h$$
+  </div>
+
+  <h4>Restricción</h4>
+  <div class="math-block key">
+    $$V = \pi r^2 h = 900 \implies h = \frac{900}{\pi r^2}$$
+  </div>
+
+  <h4>Sustitución</h4>
+  <div class="math-block">
+    $$S(r) = 2\pi r^2 + 2\pi r \cdot \frac{900}{\pi r^2} = 2\pi r^2 + \frac{1800}{r}$$
+  </div>
+
+  <h4>Optimización</h4>
+  <div class="math-block derivacion">
+    $$S'(r) = 4\pi r - \frac{1800}{r^2} = 0 \implies 4\pi r^3 = 1800 \implies r^3 = \frac{450}{\pi}$$
+    $$r = \sqrt[3]{\frac{450}{\pi}} \approx 5.23 \text{ cm}$$
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body"><strong>Resultado elegante:</strong> En la lata óptima, la altura es igual al diámetro (\(h = 2r\)). ¡Siempre es así para la lata de mínima superficie!</div>
+  </div>
+</div>
+
+<!-- TIPO 3: RECTÁNGULO BAJO PARÁBOLA -->
+<div class="card green reveal">
+  <h3>📐 Tipo 3 — Rectángulo Inscrito Bajo una Parábola</h3>
+  <p><strong>Enunciado:</strong> Hallar las dimensiones del rectángulo de área máxima inscrito entre el eje \(x\) y la curva \(y = 5 - x^2\).</p>
+
+  <h4>Planteamiento</h4>
+  <p>El rectángulo es simétrico respecto al eje \(y\). Si su mitad derecha tiene base \(x\) (donde \(x > 0\)), entonces la base total es \(2x\) y la altura es \(y = 5 - x^2\).</p>
+  <div class="math-block">
+    $$A(x) = 2x \cdot y = 2x(5 - x^2) = 10x - 2x^3, \quad x \in (0, \sqrt{5})$$
+  </div>
+
+  <h4>Optimización</h4>
+  <div class="math-block derivacion">
+    $$A'(x) = 10 - 6x^2 = 0 \implies x^2 = \frac{5}{3} \implies x = \sqrt{\frac{5}{3}}$$
+    $$y = 5 - \frac{5}{3} = \frac{10}{3}$$
+  </div>
+
+  <div class="math-block key">
+    $$\text{Base} = 2x = \frac{2\sqrt{5}}{\sqrt{3}} = \frac{2\sqrt{15}}{3} \qquad \text{Altura} = \frac{10}{3}$$
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 3: N-ÉSIMA DERIVADA
+════════════════════════════════════════ -->
+<section class="section" id="nesima">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">03</div>
+  <div class="section-title-block">
+    <h2>La N-ésima Derivada <span class="badge badge-orange">Muy Importante ⭐⭐⭐⭐</span></h2>
+    <div class="gold-divider"></div>
+    <p class="subtitle">Encontrar un patrón en las derivadas sucesivas y generalizarlo.</p>
+  </div>
+</div>
+
+<div class="card red reveal">
+  <h3>📌 Ejemplo 1 — \(y = \dfrac{1+\alpha x}{1-x}\)</h3>
+
+  <div class="math-block derivacion">
+    $$y^{(1)} = \frac{(1+\alpha)}{(1-x)^2}$$
+    $$y^{(2)} = \frac{(1+\alpha) \cdot 2!}{(1-x)^3}$$
+    $$y^{(3)} = \frac{(1+\alpha) \cdot 3!}{(1-x)^4}$$
+  </div>
+  <div class="math-block key">
+    $$\boxed{y^{(n)} = \frac{(1+\alpha)\cdot n!}{(1-x)^{n+1}}}$$
+  </div>
+</div>
+
+<div class="card orange reveal">
+  <h3>📌 Ejemplo 2 — \(h(x) = -\dfrac{Cx+1}{x-1}\)</h3>
+  <div class="math-block key">
+    $$\boxed{h^{(n)}(x) = (-1)^{n+1} \cdot \frac{n!\,(C+1)}{(x-1)^{n+1}}}$$
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 4: DERIVADA DE FUNCIÓN INVERSA
+════════════════════════════════════════ -->
+<section class="section" id="inversa">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">04</div>
+  <div class="section-title-block">
+    <h2>Derivada de la Función Inversa <span class="badge badge-orange">Muy Importante ⭐⭐⭐⭐</span></h2>
+    <div class="gold-divider"></div>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="math-block key">
+    $$\boxed{(f^{-1})'(y_0) = \frac{1}{f'(x_0)}}$$
+  </div>
+</div>
+
+<div class="card red reveal">
+  <h3>📌 Ejemplo — \(f(x) = x^2 + 2x\), \(x \geq 0\). Hallar \((f^{-1})'(3)\)</h3>
+  <div class="math-block key">
+    $$f(x)=3 \implies x=1, \quad f'(1)=4 \implies (f^{-1})'(3)=\frac{1}{4}$$
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 5: LINEALIZACIÓN
+════════════════════════════════════════ -->
+<section class="section" id="lineal">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">05</div>
+  <div class="section-title-block">
+    <h2>Linealización <span class="badge badge-orange">Muy Importante ⭐⭐⭐⭐</span></h2>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="math-block key">
+    $$\boxed{L(x) = f(a) + f'(a)(x - a)}$$
+  </div>
+</div>
+
+<div class="card red reveal">
+  <h3>📌 Ejemplo — \(g(x) = \sqrt{x+3}\), linealización en \(p = 1\)</h3>
+  <div class="math-block key">
+    $$L(x) = 2 + \frac{1}{4}(x-1) \implies \sqrt{4.05} \approx 2.0125$$
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECCIÓN 6: INTEGRACIÓN POR PARTES
+════════════════════════════════════════ -->
+<section class="section" id="partes">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">06</div>
+  <div class="section-title-block">
+    <h2>Integración por Partes <span class="badge badge-red">Crítico ⭐⭐⭐⭐⭐</span></h2>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="math-block key">
+    $$\boxed{\int u\, dv = uv - \int v\, du}$$
+  </div>
+  
+  <h3>Regla ILATE</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>I</th><th>L</th><th>A</th><th>T</th><th>E</th></tr>
+    <tr><td>Inversa trig</td><td>Logarítmica</td><td>Algebraica</td><td>Trigonométrica</td><td>Exponencial</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="card blue reveal">
+  <h3>📌 Ejemplo — \(\displaystyle\int x^5 \cos(2x)\, dx\) (Método Tabular)</h3>
+  <div class="table-wrap">
+  <table class="tabular-table">
+    <tr><th>Signo</th><th>Deriv. de \(x^5\)</th><th>Integ. de \(\cos(2x)\)</th></tr>
+    <tr><td>+</td><td>\(x^5\)</td><td>\(\cos(2x)\)</td></tr>
+    <tr><td>-</td><td>\(5x^4\)</td><td>\(\tfrac{1}{2}\sin(2x)\)</td></tr>
+    <tr><td>+</td><td>\(20x^3\)</td><td>\(-\tfrac{1}{4}\cos(2x)\)</td></tr>
+    <tr><td>-</td><td>\(60x^2\)</td><td>\(-\tfrac{1}{8}\sin(2x)\)</td></tr>
+    <tr><td>+</td><td>\(120x\)</td><td>\(\tfrac{1}{16}\cos(2x)\)</td></tr>
+    <tr><td>-</td><td>\(120\)</td><td>\(\tfrac{1}{32}\sin(2x)\)</td></tr>
+  </table>
+  </div>
+  <div class="math-block key">
+    $$\int x^5\cos(2x)\,dx = \frac{x^5}{2}\sin(2x) + \frac{5x^4}{4}\cos(2x) - \frac{5x^3}{2}\sin(2x) - \frac{15x^2}{4}\cos(2x) + \frac{15x}{4}\sin(2x) + \frac{15}{8}\cos(2x) + C$$
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <p>Cálculo Maestro — Tu guía completa para el 100% 🎯</p>
+  <p style="margin-top: 0.5rem;">📚 Estudio activo + práctica diaria = éxito garantizado</p>
+</footer>
+
+<script>
+  // ═══════════════════════════════════════════
+  // 1. CONFIGURACIÓN DE KATEX (RENDERIZADO DE ECUACIONES)
+  // ═══════════════════════════════════════════
+  document.addEventListener("DOMContentLoaded", function() {
+    if (typeof renderMathInElement !== 'undefined') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false
+      });
+    }
+    
+    // ═══════════════════════════════════════════
+    // 2. REVEAL ON SCROLL (ANIMACIONES AL HACER SCROLL)
+    // ═══════════════════════════════════════════
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    function checkReveal() {
+      for (let el of revealElements) {
+        const rect = el.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        if (rect.top < windowHeight - 100) {
+          el.classList.add('visible');
+        }
+      }
+    }
+    
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('resize', checkReveal);
+    checkReveal(); // ejecutar al inicio
+    
+    // ═══════════════════════════════════════════
+    // 3. ACCORDION (DESPLEGABLES)
+    // ═══════════════════════════════════════════
+    const accordions = document.querySelectorAll('.accordion');
+    accordions.forEach(accordion => {
+      const headers = accordion.querySelectorAll('.acc-header');
+      headers.forEach(header => {
+        header.addEventListener('click', function() {
+          const body = this.nextElementSibling;
+          const arrow = this.querySelector('.acc-arrow');
+          if (body) {
+            body.classList.toggle('open');
+            if (arrow) arrow.classList.toggle('open');
+          }
+        });
+      });
+    });
+    
+    // ═══════════════════════════════════════════
+    // 4. SMOOTH SCROLL PARA ENLACES DEL NAV
+    // ═══════════════════════════════════════════
+    const navLinks = document.querySelectorAll('.nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+    
+    // ═══════════════════════════════════════════
+    // 5. RESALTAR ENLACE ACTIVO EN EL NAV
+    // ═══════════════════════════════════════════
+    function highlightActiveNav() {
+      const scrollPosition = window.scrollY + 150;
+      let currentSection = '';
+      const sections = document.querySelectorAll('section[id]');
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === `#${currentSection}`) {
+          link.style.color = 'var(--gold)';
+          link.style.borderBottomColor = 'var(--gold)';
+        } else {
+          link.style.color = 'rgba(250,247,242,0.6)';
+          link.style.borderBottomColor = 'transparent';
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', highlightActiveNav);
+    highlightActiveNav();
+    
+    // ═══════════════════════════════════════════
+    // 6. LOG EN CONSOLA
+    // ═══════════════════════════════════════════
+    console.log('%c🎓 Cálculo Maestro | Curso completo cargado correctamente', 'color: #c9a84c; font-size: 14px; font-weight: bold;');
+    console.log('%c✅ KaTeX configurado | Scroll reveal activado | Navegación suave funcionando', 'color: #1a6b3c; font-size: 12px;');
+  });
+</script>
+
+<!-- ═══════════════════════════════════════════
+     SECCIONES RESTANTES (BREVES PARA COMPLETAR)
+════════════════════════════════════════════ -->
+<section class="section" id="area">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">07</div>
+  <div class="section-title-block">
+    <h2>Área entre Curvas <span class="badge badge-red">Crítico ⭐⭐⭐⭐⭐</span></h2>
+  </div>
+</div>
+<div class="card reveal">
+  <div class="math-block key">$$\text{Área} = \int_{a}^{b} [f_{\text{arriba}}(x) - f_{\text{abajo}}(x)] \, dx$$</div>
+  <h3>Ejemplo clásico: Área entre \(y=x^2\) y \(y=4\)</h3>
+  <div class="math-block">$$\int_{-2}^{2} (4 - x^2) dx = \left[4x - \frac{x^3}{3}\right]_{-2}^{2} = \frac{32}{3}$$</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="plan">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">08</div>
+  <div class="section-title-block">
+    <h2>Plan de Estudio 4 Semanas <span class="badge badge-green">Estrategia</span></h2>
+  </div>
+</div>
+<div class="week-grid">
+  <div class="week-card"><div class="week-head"><span>Semana 1</span>Análisis + Optimización</div><div class="week-body"><ul><li>Dominio y puntos críticos</li><li>Máximos y mínimos</li><li>Problemas de caja y lata</li></ul></div></div>
+  <div class="week-card"><div class="week-head"><span>Semana 2</span>Derivadas + TFC</div><div class="week-body"><ul><li>N-ésima derivada</li><li>Función inversa</li><li>Teorema Fundamental</li></ul></div></div>
+  <div class="week-card"><div class="week-head"><span>Semana 3</span>Integración Avanzada</div><div class="week-body"><ul><li>Partes + Tabular</li><li>Sustitución trig</li><li>Áreas entre curvas</li></ul></div></div>
+  <div class="week-card"><div class="week-head"><span>Semana 4</span>Simulacros + Repaso</div><div class="week-body"><ul><li>Exámenes tipo</li><li>Repaso de fallos</li><li>Estrategia final</li></ul></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="formulas">
+<div class="container">
+<div class="section-header reveal">
+  <div class="section-num">09</div>
+  <div class="section-title-block">
+    <h2>Formulario Esencial</h2>
+  </div>
+</div>
+<div class="formula-grid">
+  <div class="formula-card"><h4>Derivadas</h4><div class="formula-item">\((x^n)' = nx^{n-1}\)</div><div class="formula-item">\((\sin x)' = \cos x\)</div><div class="formula-item">\((\cos x)' = -\sin x\)</div><div class="formula-item">\((\ln x)' = 1/x\)</div><div class="formula-item">\((e^x)' = e^x\)</div></div>
+  <div class="formula-card"><h4>Integrales</h4><div class="formula-item">\(\int x^n dx = \frac{x^{n+1}}{n+1}+C\)</div><div class="formula-item">\(\int \sin x dx = -\cos x+C\)</div><div class="formula-item">\(\int \cos x dx = \sin x+C\)</div><div class="formula-item">\(\int \frac{1}{x}dx = \ln|x|+C\)</div><div class="formula-item">\(\int e^x dx = e^x+C\)</div></div>
+</div>
+</div>
+</section>
+
+</body>
+</html>
